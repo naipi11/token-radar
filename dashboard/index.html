@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — which pre-token protocol is worth farming next</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="pulse" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>TOKEN RADAR</h1>
+      <p class="tagline">Which pre-token protocol is worth farming next — ranked by what its launch would be worth.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="model" id="model-strip"></section>
+
+<nav class="tabs" id="tabs">
+  <button data-view="board" class="active">Board</button>
+  <button data-view="live">Live tokens — the market comps</button>
+  <button data-view="method">Model &amp; method</button>
+</nav>
+
+<section class="toolbar" id="toolbar">
+  <input id="q" type="search" placeholder="Search a protocol…" autocomplete="off">
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+  <label class="check"><input id="watchlist" type="checkbox"> ★ Watchlist only</label>
+  <select id="sort" aria-label="Sort by">
+    <option value="implied">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7-day growth</option>
+    <option value="age">Sort: age (oldest first)</option>
+    <option value="multiple">Sort: comp multiple</option>
+  </select>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <section id="view-board">
+    <table class="board">
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th>Protocol</th>
+          <th class="num">TVL</th>
+          <th class="num">7d</th>
+          <th class="num">Implied value</th>
+          <th class="num">Comp ×</th>
+          <th class="num">Growth</th>
+          <th class="num">Maturity</th>
+          <th class="num">Breadth</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="hint">Click any row for the protocol's detail view and its six-step farm plan. ★ marks the 40 watchlist protocols: every protocol at or above $50M TVL that records no token.</p>
+  </section>
+
+  <section id="view-detail" hidden>
+    <button class="back" id="back">← Back to the board</button>
+    <div id="detail"></div>
+  </section>
+
+  <section id="view-live" hidden>
+    <p class="lede">These protocols already trade. Their market capitalisations are the market's own values — and the comps the model prices the pre-token board against. A launch is never priced on a guess: it is priced on what the market already pays for the same kind of protocol.</p>
+    <table class="board">
+      <thead>
+        <tr><th>Protocol</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">Mcap / TVL</th><th class="num">7d</th></tr>
+      </thead>
+      <tbody id="live-rows"></tbody>
+    </table>
+  </section>
+
+  <section id="view-method" hidden>
+    <div class="method" id="method-body"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Data: DefiLlama protocol snapshot, fetched 2026-11-14. The snapshot is sealed: every run of this program reads the same bytes. “Records no token” means DefiLlama's record carries no token for the protocol — not proof that none exists.</p>
+  <p>Implied values are this entry's own claim, never make.fun's: a model of what a launch would be worth if the protocol's record stayed as it is. It does not predict whether or when a token is issued.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
